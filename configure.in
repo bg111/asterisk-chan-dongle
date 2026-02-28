@@ -4,13 +4,9 @@ AC_PREREQ([2.60])
 AC_INIT([chan_dongle],[1.1],[https://github.com/bg111/asterisk-chan-dongle/issues],[chan_dongle],[https://github.com/bg111/asterisk-chan-dongle/])
 PACKAGE_REVISION="43gh=47cg"
 AC_CANONICAL_TARGET
-AM_INIT_AUTOMAKE
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_SRCDIR([chan_dongle.c])
-AC_CANONICAL_SYSTEM
 AC_CANONICAL_HOST
-
-dnl AM_INIT_AUTOMAKE
 
 CPPFLAGS="$CPPFLAGS -D_GNU_SOURCE"
 
@@ -165,6 +161,7 @@ AC_SUBST([TARGET])
 AC_CC_OPT([-fPIC],[-fPIC])
 AC_CC_OPT([-Wall],[-Wall])
 AC_CC_OPT([-Wextra],[-Wextra])
+AC_CC_OPT([-Wno-old-style-declaration],[-Wno-old-style-declaration])
 AC_CC_OPT([-MD -MT conftest.o -MF /dev/null -MP],[-MD -MT \$@ -MF .\$(subst /,_,\$@).d -MP])
 
 AC_DEFUN([AC_CHECK_DESTDIR], [
@@ -246,4 +243,11 @@ AC_SUBST([PACKAGE_VERSION])
 AC_SUBST([DESTDIR])
 AC_SUBST([AC_CFLAGS])
 AC_CONFIG_FILES([Makefile])
+
+dnl Strip PACKAGE_* defines from config.h to avoid redefinition warnings
+dnl with Asterisk's autoconfig.h. Our code uses MODULE_* names instead.
+AC_CONFIG_COMMANDS([fix-config-h], [
+  sed '/^#define PACKAGE_BUGREPORT /d;/^#define PACKAGE_NAME /d;/^#define PACKAGE_STRING /d;/^#define PACKAGE_TARNAME /d;/^#define PACKAGE_URL /d;/^#define PACKAGE_VERSION /d' config.h > config.h.tmp && mv config.h.tmp config.h
+])
+
 AC_OUTPUT
