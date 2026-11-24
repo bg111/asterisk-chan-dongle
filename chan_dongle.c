@@ -3,7 +3,7 @@
  *
  * Copyright (C) 2011-2015
  * bg <bg_one@mail.ru>
- * http://www.e1550.mobi
+ * http://www[.]e1550[.]mobi (expired)
  *
  * chan_dongle is based on chan_datacard by
  *

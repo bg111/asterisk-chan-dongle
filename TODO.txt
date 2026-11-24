@@ -70,7 +70,7 @@ added 24.11.2010
 
 	21) Write a better documentation
 		done paritally with samples
-		at 04.01.2010 http://wiki.e1550.mobi/ published
+		at 04.01.2010 http://wiki[.]e1550[.]mobi/ published
 
 22) Add more API commands
 

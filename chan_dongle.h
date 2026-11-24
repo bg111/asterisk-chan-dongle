@@ -2,7 +2,7 @@
    Copyright (C) 2009-2015
 
    bg <bg_one@mail.ru>
-   http://www.e1550.mobi
+   http://www[.]e1550[.]mobi (expired)
 
    Artem Makhutov <artem@makhutov.org>
    http://www.makhutov.org

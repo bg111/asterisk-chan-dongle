@@ -24,7 +24,7 @@ This channel driver should work with the folowing UMTS cards:
 * Huawei K3765
 
 Check complete list in:
-http://wiki.e1550.mobi/doku.php?id=requirements#list_of_supported_models
+https://web.archive.org/web/20210917025119/https://wiki.e1550.mobi/doku.php?id=requirements#list_of_supported_models
 
 Before using the channel driver make sure to:
 * Disable PIN code on your SIM card
@@ -158,7 +158,7 @@ Gain control and Jitter buffer
 --------------------------------
 
 
-<img src="https://cloud.githubusercontent.com/assets/6702424/26686554/9253bc18-46ed-11e7-9bce-cad8e2396435.png" 
+<img src="https://cloud.githubusercontent.com/assets/6702424/26686554/9253bc18-46ed-11e7-9bce-cad8e2396435.png"
 width="800px" height="" />
 
 
@@ -178,7 +178,7 @@ the dialplan function AGC.
 Since asterisk 12 it is no longer possible to enable Jitter buffer
 in dongle.conf it has to be applied in the dialplan.
 The lack of Jitter buffer result in severe loss in the transport
-of the voice from Bob to Alice. 
+of the voice from Bob to Alice.
 
 
 #### Dialplan example
@@ -190,7 +190,7 @@ the "b" option of Dial:
 b( context^exten^priority )
 
 Before initiating an outgoing call, Gosub to the specified
-location using the newly created channel. 
+location using the newly created channel.
 
 The Gosub will be executed for each destination channel."
 
@@ -207,11 +207,11 @@ The Gosub will be executed for each destination channel."
     ; This will be executed by an inbound SIP channel ( call initiated on the SIP side )
     exten => _[+0-9].,1,Set(JITTERBUFFER(adaptive)=2000,1600,120)
     same => n,Set(AGC(rx)=4000)
-    same => n,Dial(Dongle/i:${IMEI_OF_MY_DONGLE}/${NUMBER_OF_BOB}) 
+    same => n,Dial(Dongle/i:${IMEI_OF_MY_DONGLE}/${NUMBER_OF_BOB})
 
 
 Note: To use automatic gain control dialplan function (AGC) you will need
-to compile Asterisk with func_speex ( see in menuselect ). 
+to compile Asterisk with func_speex ( see in menuselect ).
 On raspberry Pi you will need to compile and install speex and speexdsp yourself,
 the version of speex provided by the depos does not support AGC.
 (because compiled with fixed point instead of floating point)
@@ -219,5 +219,6 @@ see: [HOWTO](https://gist.github.com/garronej/01f0dac45efe9161969a83890c019efa)
 
 
 For additional information about Huawei dongle usage look to
-chan\_dongle Wiki at http://wiki.e1550.mobi and chan\_dongle project home at
+chan\_dongle Wiki at http://wiki[.]e1550[.]mobi (expired) and
+chan\_dongle project home at
 https://github.com/wdoekes/asterisk-chan-dongle/
