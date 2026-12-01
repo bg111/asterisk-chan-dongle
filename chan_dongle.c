@@ -592,6 +592,19 @@ static void pvt_start(struct pvt * pvt)
 			{
 				if (start_monitor (pvt))
 				{
+					long flags;
+
+					/* Put data_fd and audio_fd in non-blocking mode (same fix as
+					 * wdoekes c929b35). With a blocking tty a read()/write() can
+					 * wait forever while holding the device lock (jitterbuffer /
+					 * Asterisk 12+), so the GSM hangup is never processed and the
+					 * channel stays up. at_read and the audio path already handle
+					 * EAGAIN. */
+					flags = fcntl(pvt->data_fd, F_GETFL);
+					fcntl(pvt->data_fd, F_SETFL, flags | O_NONBLOCK);
+					flags = fcntl(pvt->audio_fd, F_GETFL);
+					fcntl(pvt->audio_fd, F_SETFL, flags | O_NONBLOCK);
+
 					pvt->connected = 1;
 					pvt->current_state = DEV_STATE_STARTED;
 					manager_event_device_status(PVT_ID(pvt), "Connect");
